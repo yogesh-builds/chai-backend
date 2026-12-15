@@ -1,0 +1,17 @@
+{
+  "name": "youtube",
+  "version": "1.0.0",
+  "description": "a backend project",
+  "keywords": [
+    "javascript",
+    "backend",
+    "advance"
+  ],
+  "license": "ISC",
+  "author": "Yogesh Dewangan",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
