@@ -1,5 +1,5 @@
 import express from "express";
-import cors from "corrs";
+import cors from "cors";
 import cookieParser from "cookie-parser";
 
 
@@ -15,4 +15,12 @@ app.use(express.urlencoded({extended: true, limit: "16kb"}));
 app.use(express.static("public")); //for serving static files like images, css, js etc. from public folder
 app.use(cookieParser());
 
+//Routes
+import userRouter from "./routes/user.routes.js"
+
+
+//routes declaration
+app.use("/api/v1/users", userRouter)
+
+//http://localhost:8000/api/v1/users/register
 export {app};

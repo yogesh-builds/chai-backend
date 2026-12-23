@@ -9,3 +9,7 @@ LEC 10:
 
 LEC 11: 
 -> cloudinary : libraries - node fs, 
+
+
+LEC 13:
+-> new application: POSTMAN - it is used to test our api calls if they are routing properly
