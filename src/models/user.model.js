@@ -29,11 +29,6 @@ const userSchema = new Schema(
             index: true
         },
 
-        fullname: {
-            type: String, //cloudinary url
-            required: true,
-        },
-
         avatar: {
             type: String, //cloudinary url
             required: true,
