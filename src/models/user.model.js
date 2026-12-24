@@ -59,7 +59,7 @@ const userSchema = new Schema(
 
 userSchema.pre("save", async function (next) {
     if(this.isModified("password")){
-    this.password = bcrypt.hash(this.password, 10)
+    this.password = await bcrypt.hash(this.password, 10)
     };
     next()
 })
@@ -73,10 +73,10 @@ userSchema.methods.generateAccessToken = function() {
         {
             _id : this._id,
             email : this.email,
-            username : this.username,
+            username : this.userName,
             fullname : this.fullname
         },
-        process.enV.ACCESS_TOKEN_SECRECT,
+        process.env.ACCESS_TOKEN_SECRECT,
         {
             expiresIn: process.env.ACCESS_TOKEN_EXPIRY
         }
@@ -87,7 +87,7 @@ userSchema.methods.generateRefreshToken = function() {
         {
             _id : this._id,
         },
-        process.enV.REFRESH_TOKEN_SECRECT,
+        process.env.REFRESH_TOKEN_SECRECT,
         {
             expiresIn: process.env.REFRESH_TOKEN_EXPIRY
         }

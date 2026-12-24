@@ -1,4 +1,7 @@
-import asyncHandler from "../utils/asyncHandler.js"
+import asyncHandler from "../utils/asyncHandler.js";
+import {ApiError} from "../utils/ApiError.js";
+import {User} from "../models/user.model.js";
+import {uploaderOnCloudinary} from "../utils/cloudinary.js"
 
 const registerUser = asyncHandler(async(req,res) => {
     res.status(200).json({
@@ -13,11 +16,46 @@ const registerUser = asyncHandler(async(req,res) => {
     // check for user creation
     // return res
 
-    
+
 
 
     const {fullname, email, userName, password} = req.body
     console.log("email:", email, "username:", userName);
+
+    //now we are going to check if user has given empty input for any field
+    if(
+        [fullname, email, userName, password].some((field) => 
+        field?.trim() === "")
+    ){
+        throw new ApiError(400, "All fields are  required")
+    }
+
+    // now we will check if user already exists
+    const userAlreadyExist = User.findOne({
+        $or : [{email, userName}]
+    })
+
+    if (userAlreadyExist) {
+        throw new ApiError(409, "User with email or username already exist")
+    }
+
+    // now we'll check the image and avatar
+    const AvatarLocalPath = req.files?.avatar[0]?.path;    //this .files access is exclusively given by multer wheras all other methods like .body etc. is provided by express
+    const coverImageLocalPath = req.files?.coverImage[0]?.path;
+
+    if (!AvatarLocalPath) {
+        throw new ApiError(401, "Avatar is mandatory")
+    }
+
+    const avatar = await uploaderOnCloudinary(AvatarLocalPath)
+    const converImage = await uploaderOnCloudinary(coverImageLocalPath)
+
+    if (!avatar) {
+        throw new ApiError(401, "Avatar is mandatory")
+    }
+
+    
+
 })
 
 
