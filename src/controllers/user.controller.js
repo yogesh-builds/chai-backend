@@ -1,13 +1,13 @@
 import asyncHandler from "../utils/asyncHandler.js";
 import {ApiError} from "../utils/ApiError.js";
 import {User} from "../models/user.model.js";
-import {uploaderOnCloudinary} from "../utils/cloudinary.js"
+import {uploaderOnCloudinary} from "../utils/cloudinary.js";
 import { ApiResponse } from "../utils/ApiResponse.js";
 
 const registerUser = asyncHandler(async(req,res) => {
-    res.status(200).json({
-        message : "API chal gyi oyeee"
-    })
+    // res.status(200).json({
+    //     message : "API chal gyi oyeee"
+    // })
     // collekt the user details
     // validate the given details
     // check if user already exist
@@ -32,7 +32,7 @@ const registerUser = asyncHandler(async(req,res) => {
     }
 
     // now we will check if user already exists
-    const userAlreadyExist = User.findOne({
+    const userAlreadyExist = await User.findOne({
         $or : [{email, userName}]
     })
 
@@ -41,8 +41,8 @@ const registerUser = asyncHandler(async(req,res) => {
     }
 
     // now we'll check the image and avatar
-    const AvatarLocalPath = req.files?.avatar[0]?.path;    //this .files access is exclusively given by multer wheras all other methods like .body etc. is provided by express
-    const coverImageLocalPath = req.files?.coverImage[0]?.path;
+    const AvatarLocalPath = req.files?.avatar?.[0]?.path;    //this .files access is exclusively given by multer whereas all other methods like .body etc. is provided by express
+    const coverImageLocalPath = req.files?.coverImage?.[0]?.path;   //change: ".?" is addes after coverImage
 
     if (!AvatarLocalPath) {
         throw new ApiError(401, "Avatar is mandatory")
@@ -68,7 +68,7 @@ const registerUser = asyncHandler(async(req,res) => {
 
     //check if the user object is successfully stores in db
     const createdUser = await User.findById(user._id).select(
-        "-password -refreshToken"
+        "-password -refreshToken"         //this is to not save password and refreshToken in db
     )
 
     if (!createdUser) {
